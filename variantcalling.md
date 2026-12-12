@@ -225,7 +225,7 @@ samples: "/media/maxlaubstein/22ea017e-93fd-4567-876e-3b9a92534a89/maxlaubstein/
 
 
 # Optional: per-sample metadata for modules (exclude, lat, long, etc.)
-sample_metadata: "config/sample_metadata.csv"
+sample_metadata: "/media/maxlaubstein/22ea017e-93fd-4567-876e-3b9a92534a89/maxlaubstein/Perisoreus/snp_calling_Perisoreus/Perisoreus_sample_metadata.csv"
 
 reference:
   name: "perCan"
@@ -305,9 +305,11 @@ Perisoreus_sample_sheet.csv looks like:
 
 ~~~
 sample_id,input_type,input
-MVZ193442,fastq,/media/maxlaubstein/22ea017e-93fd-4567-876e-3b9a92534a89/maxlaubstein/Perisoreus/Raw_data_from_Lydia/PCAN-I-A01_MVZ193442_R1.fastq.gz;/media/maxlaubstein/22ea017e-93fd-4567-876e-3b9a92534a89/maxlaubstein/Perisoreus/Raw_data_from_Lydia/PCAN-I-A01_MVZ193442_R2.fastq.gz
-MVZ193443,fastq,/media/maxlaubstein/22ea017e-93fd-4567-876e-3b9a92534a89/maxlaubstein/Perisoreus/Raw_data_from_Lydia/PCAN-I-B01_MVZ193443_R1.fastq.gz;/media/maxlaubstein/22ea017e-93fd-4567-876e-3b9a92534a89/maxlaubstein/Perisoreus/Raw_data_from_Lydia/PCAN-I-B01_MVZ193443_R2.fastq.gz
-MVZ193444,fastq,/media/maxlaubstein/22ea017e-93fd-4567-876e-3b9a92534a89/maxlaubstein/Perisoreus/Raw_data_from_Lydia/PCAN-I-C01_MVZ193444_R1.fastq.gz;/media/maxlaubstein/22ea017e-93fd-4567-876e-3b9a92534a89/maxlaubstein/Perisoreus/Raw_data_from_Lydia/PCAN-I-C01_MVZ193444_R2.fastq.gz
+MVZ193442,fastq,/media/maxlaubstein/22ea017e-93fd-4567-876e-3b9a92534a89/maxlaubstein/Perisoreus/read_data/PCAN-I-A01_MVZ193442_R1.fastq.gz;/media/maxlaubstein/22ea017e-93fd-4567-876e-3b9a92534a89/maxlaubstein/Perisoreus/read_data/PCAN-I-A01_MVZ193442_R2.fastq.gz
+MVZ193459,fastq,/media/maxlaubstein/22ea017e-93fd-4567-876e-3b9a92534a89/maxlaubstein/Perisoreus/read_data/PCAN-I-A02_MVZ193459_R1.fastq.gz;/media/maxlaubstein/22ea017e-93fd-4567-876e-3b9a92534a89/maxlaubstein/Perisoreus/read_data/PCAN-I-A02_MVZ193459_R2.fastq.gz
+MVZ193467,fastq,/media/maxlaubstein/22ea017e-93fd-4567-876e-3b9a92534a89/maxlaubstein/Perisoreus/read_data/PCAN-I-A03_MVZ193467_R1.fastq.gz;/media/maxlaubstein/22ea017e-93fd-4567-876e-3b9a92534a89/maxlaubstein/Perisoreus/read_data/PCAN-I-A03_MVZ193467_R2.fastq.gz
+MVZ193438,fastq,/media/maxlaubstein/22ea017e-93fd-4567-876e-3b9a92534a89/maxlaubstein/Perisoreus/read_data/PCAN-I-A04_MVZ193438_R1.fastq.gz;/media/maxlaubstein/22ea017e-93fd-4567-876e-3b9a92534a89/maxlaubstein/Perisoreus/read_data/PCAN-I-A04_MVZ193438_R2.fastq.gz
+
 ...
 ...
 ... and so on
@@ -318,14 +320,15 @@ Perisoreus_sample_metadata.csv looks like:
 ~~~
 sample_id,lat,long
 MVZ193442,51.17184,-121.57046
-MVZ193443,51.15193,-121.52269
-MVZ193444,51.15193,-121.52269
-MVZ193445,51.15305,-121.53143
-MVZ193446,51.15305,-121.53143
-MVZ193449,51.14456,-121.53806
-MVZ193457,49.51151,-120.71018
-MVZ193458,49.50182,-120.69605
 MVZ193459,49.50182,-120.69605
+MVZ193467,49.49835,-120.80606
+MVZ193438,51.88942,-122.18841
+MVZ187948,37.61916,-107.84546
+MVZ180591,46.54926,-115.85029
+MVZ190079,48.41313,-113.95512
+MVZ191155,43.091986,-110.263517
+MVZ179748,45.3116667,-121.7383333
+
 ...
 ...
 ... and so on
