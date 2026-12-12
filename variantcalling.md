@@ -189,10 +189,22 @@ To clarify, the directory structure looks like:
 ```$ ls /media/maxlaubstein/22ea017e-93fd-4567-876e-3b9a92534a89/maxlaubstein/Perisoreus```
 
 ```
-refgenome
-snpArcher
+Raw_data_from_Lydia
+CCPCAN_partiallane_May2025
+read_data
+extra_boreal_samples
+read_data_10x
+refsample_reads
+
 snp_calling_Perisoreus
-(..also Raw_data_from_Lydia and Perisoreus_canadensis_reference_genome which I can't delete)
+snpArcher
+refgenome
+
+Perisoreus_sample_metadata.csv
+Perisoreus_sample_sheet.csv
+
+
+Perisoreus_canadensis_reference_genome # I can't delete this, but it's not used for anything
 ```
 
 refGenome contains the Canada Jay Reference genome, and snpArcher remains just as it was when I git cloned it. Inside snp_calling_Perisoreus I have:
