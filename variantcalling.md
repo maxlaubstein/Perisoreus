@@ -200,10 +200,6 @@ snp_calling_Perisoreus
 snpArcher
 refgenome
 
-Perisoreus_sample_metadata.csv
-Perisoreus_sample_sheet.csv
-
-
 Perisoreus_canadensis_reference_genome # I can't delete this, but it's not used for anything
 ```
 
