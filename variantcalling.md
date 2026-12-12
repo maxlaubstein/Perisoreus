@@ -223,8 +223,9 @@ config/config.yaml looks something like:
 
 samples: "/media/maxlaubstein/22ea017e-93fd-4567-876e-3b9a92534a89/maxlaubstein/Perisoreus/snp_calling_Perisoreus/Perisoreus_sample_sheet.csv"
 
-# Optional: per-sample metadata for modules (exclude, outgroup, lat, long, etc.)
-sample_metadata: "/media/maxlaubstein/22ea017e-93fd-4567-876e-3b9a92534a89/maxlaubstein/Perisoreus/snp_calling_Perisoreus/Perisoreus_sample_metadata.csv"
+
+# Optional: per-sample metadata for modules (exclude, lat, long, etc.)
+sample_metadata: "config/sample_metadata.csv"
 
 reference:
   name: "perCan"
@@ -233,6 +234,12 @@ reference:
 variant_calling:
   expected_coverage: "low"  # low | high | auto (future)
   tool: "gatk" # gatk | sentieon | bcftools | deepvariant | parabricks
+  # Produce results/vcfs/filtered.vcf.gz (raw + GATK hard-filter FILTER column) as a
+  # default output. Only applies to GATK-family callers (gatk/sentieon/parabricks);
+  # it is ignored with a warning for bcftools/deepvariant (which don't emit the
+  # required annotations). Set false to skip hard filtering entirely; the raw VCF
+  # then becomes the final call set for postprocess/qc and `call_variants`.
+  generate_filtered_vcf: true
   ploidy: 2
   gatk:
     het_prior: 0.005
@@ -242,10 +249,56 @@ variant_calling:
     min_mapq: 20
     min_baseq: 20
     max_depth: 250
+  deepvariant:
+    model_type: "WGS"
+    num_shards: 8
+  parabricks:
+    container_image: ""  # Required if tool == "parabricks"
+    num_gpus: 1
+    num_cpu_threads: 16
+    extra_args: ""
 
-...
-...
-... and so on
+intervals:
+  enabled: true
+  min_nmer: 500
+  num_gvcf_intervals: 50
+  db_scatter_factor: 0.15
+  min_contig_length: 0
+  db_max_intervals_per_shard: 200
+  db_max_contigs_per_shard: 200
+
+
+callable_sites:
+  generate_bed_file: True
+  coverage:
+    enabled: true
+    min_sample_depth: 1   # reads a sample needs at a site to count as having data
+    fraction: 0.25        # fraction of samples that must have data at a site
+    max_depth: auto       # "auto" = outlier cutoff on summed depth; or a multiple of its median (e.g. 1.5)
+    max_depth_k: 4        # robust SDs above the median when max_depth is "auto"
+    merge_distance: 100
+  mappability:
+    enabled: true
+    min_score: 1
+    kmer: 150
+    merge_distance: 100
+
+modules:
+  qc:
+    enabled: true
+    clusters: 3
+    min_depth: 2
+    google_api_key: ""
+    exclude_scaffolds: ""
+  postprocess:
+    enabled: false
+    filtering:
+      contig_size: 10000
+      maf: 0.01
+      missingness: 0.75
+      exclude_scaffolds: "mtDNA,Y"
+      split_by_type: true       # also emit clean_snps.vcf.gz / clean_indels.vcf.gz
+      keep_basic_filter: false  # retain the pre-strict basic-filter VCF instead of discarding it
 ~~~
 
 Perisoreus_sample_sheet.csv looks like:
