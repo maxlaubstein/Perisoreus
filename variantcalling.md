@@ -116,8 +116,6 @@ I keep the PCAN copies and drop the TCAG copies:
 | NWMT007 | MVZ190089 |
 | UT016 (relabelled WY012 by Brendan) | MVZ187864 |
 
-The VI copies were deleted:
-
 ~~~
 cd /media/maxlaubstein/22ea017e-93fd-4567-876e-3b9a92534a89/maxlaubstein/Perisoreus/read_data_10x
 rm NWOR002_R* NEWA062_R* CO022_R* NWMT007_R* UT016_R* VI006_R* VI007_R*
